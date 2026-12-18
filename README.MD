@@ -1,63 +1,24 @@
-Projeto: Servidor HTTP Básico e Cliente Navegador
+# HTTP em C com sockets
 
-Este projeto simula a comunicação básica da web, com um servidor HTTP simples e um cliente de linha de comando feitos em C usando sockets.
+Projeto didático de redes com dois executáveis. O [servidor](Servidor/servidor.c) responde a GET na porta 8080. O [cliente](cliente/cliente.c) recebe uma URL e salva o conteúdo no diretório de execução.
 
-Visão Geral
+## Teste local
 
-O servidor serve arquivos e lista diretórios.
+Em Linux com GCC e Make, use uma pasta isolada com arquivos de demonstração. Não exponha o servidor à internet.
 
-O cliente faz requisições GET e salva o conteúdo baixado.
+```sh
+make
+mkdir -p demo-http
+echo 'Teste HTTP' > demo-http/exemplo.txt
+./meu_servidor demo-http/
+```
 
-Componentes
-🖥️ servidor.c (meu_servidor)
+Em outro terminal, na raiz do projeto:
 
-Escuta na porta 8080.
+```sh
+./meu_navegador http://localhost:8080/exemplo.txt
+cmp demo-http/exemplo.txt exemplo.txt
+./meu_navegador http://localhost:8080/inexistente.txt
+```
 
-Aceita apenas GET.
-
-Serve arquivos com 200 OK e gera listagem se não houver index.html.
-
-Retorna 404 se o arquivo não existir.
-
-Bloqueia caminhos suspeitos (com ..).
-
-🌐 cliente.c (meu_navegador)
-
-Usa uma URL completa (ex: http://localhost:8080/arquivo.txt).
-
-Analisa host, porta e caminho.
-
-Envia um GET, lê a resposta e salva o arquivo (ou index.html se o caminho for /).
-
-Mostra erros se o servidor responder com 404 ou outro código.
-
-⚙️ Makefile
-
-make → compila os dois programas.
-
-make clean → remove os executáveis.
-
-Como Usar
-
-Inicie o servidor:
-
-./meu_servidor diretorio_servidor/
-
-
-No outro terminal, rode o cliente:
-
-./meu_navegador http://localhost:8080/arquivo.txt
-
-
-O cliente salva o arquivo baixado no diretório atual.
-Pra testar listagem de diretório ou baixar o arquivo index.html caso ele exista:
-
-./meu_navegador http://localhost:8080/
-
-
-Feito pra aprendizado e testes simples de HTTP. Pode ser extendido depois pra suportar mais métodos e funçoes.
-
-
-
-
-Meu IP local: 192.168.100.76
+O primeiro pedido deve retornar o arquivo. Se as cópias coincidirem, cmp termina sem imprimir diferenças. O segundo pedido testa a resposta 404. Para testar a listagem, acesse a raiz sem um index.html. Encerre o servidor com Ctrl+C. Em uma cópia descartável, use `make clean` para remover os executáveis.
